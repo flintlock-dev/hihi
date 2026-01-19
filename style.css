@@ -1,0 +1,440 @@
+/* Niestandardowy kursor serca */
+* {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff4081" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+}
+
+/* Niestandardowa czcionka z serduszkami zamiast kropek */
+@font-face {
+    font-family: 'HeartFont';
+    src: url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+}
+
+/* Podstawowe style */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 50%, #d147a3 100%);
+    color: #fff;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(214, 37, 152, 0.4);
+    position: relative;
+    z-index: 10;
+    border: 5px solid #ff4081;
+    text-align: center;
+}
+
+/* Tło z pływającymi serduszkami */
+.hearts-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart-particle {
+    position: absolute;
+    font-size: 24px;
+    color: rgba(255, 64, 129, 0.7);
+    animation: float 15s infinite linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Nagłówek */
+.header-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #ff4081;
+    margin-bottom: 40px;
+    text-shadow: 3px 3px 0 #ff80ab;
+    position: relative;
+}
+
+.header-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 5px;
+    background: linear-gradient(to right, #ff4081, #e91e63, #ff4081);
+    border-radius: 5px;
+}
+
+/* Pytanie */
+.question-container {
+    margin: 50px 0;
+    min-height: 120px;
+}
+
+#question-text {
+    font-family: 'HeartFont', 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: #9c27b0;
+    font-weight: 700;
+    line-height: 1.4;
+    text-shadow: 2px 2px 0 #ffb6c1;
+}
+
+/* Przyciski */
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin: 60px 0;
+    position: relative;
+}
+
+.btn {
+    padding: 20px 50px;
+    font-size: 2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+    min-width: 200px;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.yes-btn {
+    background: linear-gradient(135deg, #4CAF50, #8BC34A);
+    color: white;
+    border: 5px solid #388E3C;
+}
+
+.yes-btn:hover {
+    background: linear-gradient(135deg, #388E3C, #689F38);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: translateY(-5px) scale(1); }
+    50% { transform: translateY(-5px) scale(1.05); }
+    100% { transform: translateY(-5px) scale(1); }
+}
+
+.no-btn {
+    background: linear-gradient(135deg, #F44336, #E57373);
+    color: white;
+    border: 5px solid #D32F2F;
+    position: absolute;
+}
+
+/* Efekt trzęsienia dla przycisku TAK po najechaniu na NIE */
+.shake-yes {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+/* Sekcje po odpowiedziach */
+.hidden {
+    display: none !important;
+}
+
+.success-message {
+    background: linear-gradient(135deg, #ffebee, #fce4ec);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 40px;
+    border: 5px dashed #ff4081;
+}
+
+.success-message h2 {
+    color: #e91e63;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-family: 'Dancing Script', cursive;
+}
+
+.prompt {
+    font-size: 1.8rem;
+    color: #9c27b0;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+#location-input {
+    flex-grow: 1;
+    padding: 18px 25px;
+    font-size: 1.2rem;
+    border: 3px solid #ff4081;
+    border-radius: 50px;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+#location-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 64, 129, 0.3);
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+    color: white;
+    font-size: 1.3rem;
+    padding: 18px 30px;
+    white-space: nowrap;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #7b1fa2, #6a1b9a);
+}
+
+/* Symulacja ładowania */
+#loading-simulation {
+    margin-top: 30px;
+}
+
+.loading-content {
+    background: rgba(156, 39, 176, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    border: 3px solid #9c27b0;
+}
+
+.loading-content i {
+    font-size: 3rem;
+    color: #9c27b0;
+    margin-bottom: 20px;
+}
+
+.loading-content p {
+    font-size: 1.5rem;
+    color: #7b1fa2;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+/* Sekcja "Nie" */
+.sad-message {
+    color: #f44336;
+    font-size: 3rem;
+    font-family: 'Dancing Script', cursive;
+    margin: 40px 0;
+}
+
+.try-again-btn {
+    background: linear-gradient(135deg, #FF9800, #FFB74D);
+    color: white;
+    border: 5px solid #F57C00;
+    font-size: 1.8rem;
+}
+
+.try-again-btn:hover {
+    background: linear-gradient(135deg, #F57C00, #FF9800);
+}
+
+/* Panel administratora */
+.admin-access {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#admin-toggle {
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+}
+
+#admin-toggle:hover {
+    background: #555;
+    transform: rotate(90deg);
+}
+
+.admin-panel {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 400px;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.admin-panel h3 {
+    color: #ff4081;
+    margin-top: 0;
+    border-bottom: 2px solid #ff4081;
+    padding-bottom: 10px;
+}
+
+.admin-content {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.stats, .suggestions {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.stats h4, .suggestions h4 {
+    color: #ffb6c1;
+    margin-bottom: 10px;
+}
+
+/* Stopka */
+footer {
+    margin-top: 50px;
+    color: #ff4081;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Konfetti */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    .container {
+        padding: 25px;
+        margin: 10px;
+    }
+
+    .header-title {
+        font-size: 2.5rem;
+    }
+
+    #question-text {
+        font-size: 2rem;
+    }
+
+    .btn {
+        padding: 18px 35px;
+        font-size: 1.7rem;
+        min-width: 160px;
+    }
+
+    .buttons-container {
+        gap: 20px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .admin-panel {
+        width: 300px;
+        right: -50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-title {
+        font-size: 2rem;
+    }
+
+    #question-text {
+        font-size: 1.7rem;
+    }
+
+    .btn {
+        padding: 15px 30px;
+        font-size: 1.5rem;
+        min-width: 140px;
+    }
+
+    .admin-panel {
+        width: 280px;
+        right: -80px;
+    }
+}
+
+/* Efekt maszynisty */
+.typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    margin: 0 auto;
+    letter-spacing: .15em;
+}
+
+/* Animacja wzrostu przycisku TAK */
+.grow-animation {
+    animation: grow 0.3s forwards;
+}
+
+@keyframes grow {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}

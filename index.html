@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kocham cię klaudia️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="hearts-background"></div>
+<div class="confetti-container"></div>
+<div class="container">
+    <header>
+        <h1 class="header-title">Hiii Klaudia :3</h1>
+        <h2 class="header-title">i got a question!!</h2>
+    </header>
+    <main>
+        <div class="question-container">
+            <h2 id="question-text" class="typewriter"></h2>
+        </div>
+        <div class="buttons-container">
+            <button id="yes-btn" class="btn yes-btn">TAK!!!</button>
+            <hr>
+            <button id="no-btn" class="btn no-btn">Nie :c</button>
+        </div>
+        <div id="after-yes" class="hidden">
+            <div class="success-message">
+                <h2><i class="fas fa-heart"></i> YIPIEEEEEEEE kocham cię Klaudynka <3</h2>
+                <div class="location-form">
+                    <p class="prompt">Sooooo gdzie idziemy na walentynki?? :3</p>
+                    <div class="input-group">
+                        <input type="text" id="location-input" placeholder="Zaproponuj jakieś miejsce :3">
+                        <button id="submit-location" class="btn submit-btn">
+                            <i class="fas fa-paper-plane"></i> Zapisz :3
+                        </button>
+                    </div>
+                    <div id="location-feedback" class="hidden"></div>
+                </div>
+
+                <div id="loading-simulation" class="hidden">
+                    <div class="loading-content">
+                        <i class="fas fa-cog fa-spin"></i>
+                        <p>Beep boop procesuje :3 ☝️🤓</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="after-no" class="hidden">
+            <h2 class="sad-message">Oh okay sorri :c</h2>
+            <h1>😭😭😭😭😭😭😭</h1>
+        </div>
+    </main>
+    <footer>
+        <p>I made this for you cuz i love you darling <3</p>
+    </footer>
+</div>
+
+<audio id="celebration-sound" preload="auto">
+    <source src="sound.mp3" type="audio/mpeg">
+</audio>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
